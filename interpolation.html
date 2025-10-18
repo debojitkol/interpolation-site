@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interpolation Formula Calculator</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f7f9fc;
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #0057b7;
+      margin-bottom: 10px;
+    }
+
+    p {
+      text-align: center;
+      max-width: 600px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      max-width: 400px;
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-top: 5px;
+    }
+
+    button {
+      background: #0057b7;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      margin-top: 15px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #00449c;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #007700;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <h1>Interpolation Formula</h1>
+  <p>
+    Linear interpolation helps estimate an unknown value between two known points.
+    <br>
+    Formula:
+    <br>
+    <strong>
+      y = y₁ + ( (x - x₁) × (y₂ - y₁) ) / (x₂ - x₁)
+    </strong>
+  </p>
+
+  <div class="card">
+    <h2>Calculator</h2>
+    <label for="x1">x₁:</label>
+    <input type="number" id="x1" placeholder="Enter x₁" />
+
+    <label for="y1">y₁:</label>
+    <input type="number" id="y1" placeholder="Enter y₁" />
+
+    <label for="x2">x₂:</label>
+    <input type="number" id="x2" placeholder="Enter x₂" />
+
+    <label for="y2">y₂:</label>
+    <input type="number" id="y2" placeholder="Enter y₂" />
+
+    <label for="x">x (to find y):</label>
+    <input type="number" id="x" placeholder="Enter x value" />
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <footer>Created by Your Name © 2025</footer>
+
+  <script>
+    function calculate() {
+      const x1 = parseFloat(document.getElementById('x1').value);
+      const y1 = parseFloat(document.getElementById('y1').value);
+      const x2 = parseFloat(document.getElementById('x2').value);
+      const y2 = parseFloat(document.getElementById('y2').value);
+      const x = parseFloat(document.getElementById('x').value);
+      const resultDiv = document.getElementById('result');
+
+      if (isNaN(x1) || isNaN(y1) || isNaN(x2) || isNaN(y2) || isNaN(x)) {
+        resultDiv.textContent = "Please fill in all values.";
+        resultDiv.style.color = "red";
+        return;
+      }
+
+      if (x2 === x1) {
+        resultDiv.textContent = "x₁ and x₂ cannot be the same.";
+        resultDiv.style.color = "red";
+        return;
+      }
+
+      const y = y1 + ((x - x1) * (y2 - y1)) / (x2 - x1);
+      resultDiv.textContent = `Interpolated value (y) = ${y.toFixed(4)}`;
+      resultDiv.style.color = "#007700";
+    }
+  </script>
+</body>
+</html>
